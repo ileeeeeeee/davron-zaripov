@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Davron Zaripov — Shaxsiy Brend Strategiyasi</title>
+<style>
+:root { color-scheme: light; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f5f4f0; color: #1a1a1a; line-height: 1.6; }
+
+/* NAV */
+.topnav { background: #1a1410; padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 56px; position: sticky; top: 0; z-index: 100; }
+.topnav-brand { color: #FAC775; font-size: 15px; font-weight: 600; letter-spacing: 0.02em; display: flex; align-items: center; gap: 8px; }
+.topnav-links { display: flex; gap: 4px; }
+.topnav-links a { color: rgba(255,255,255,0.55); font-size: 13px; padding: 5px 10px; border-radius: 6px; text-decoration: none; cursor: pointer; transition: background 0.15s, color 0.15s; }
+.topnav-links a:hover { background: rgba(255,255,255,0.08); color: #fff; }
+
+/* LAYOUT */
+.page { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+/* HERO */
+.hero { background: #1a1410; border-radius: 16px; padding: 2.5rem 2.5rem 2rem; margin-bottom: 2rem; position: relative; overflow: hidden; }
+.hero::after { content: '✂️'; position: absolute; right: 2rem; top: 50%; transform: translateY(-50%); font-size: 80px; opacity: 0.07; }
+.hero-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(186,117,23,0.18); color: #FAC775; font-size: 12px; padding: 4px 12px; border-radius: 20px; border: 1px solid rgba(186,117,23,0.3); margin-bottom: 1rem; }
+.hero h1 { font-size: 36px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+.hero .tagline { font-size: 15px; color: rgba(255,255,255,0.5); margin-bottom: 2rem; font-style: italic; }
+.hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.hstat { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 1rem; }
+.hstat-n { font-size: 26px; font-weight: 700; color: #FAC775; }
+.hstat-l { font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 2px; }
+.hstat-sub { font-size: 11px; color: rgba(255,255,255,0.25); }
+
+/* SECTION */
+.section { margin-bottom: 2.5rem; }
+.sec-label { font-size: 11px; font-weight: 600; color: #888; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px; }
+.sec-title { font-size: 22px; font-weight: 700; color: #1a1a1a; margin-bottom: 1.25rem; }
+
+/* ALERT */
+.insight { background: #fff8ed; border: 1px solid #f0d090; border-left: 4px solid #BA7517; border-radius: 10px; padding: 1rem 1.25rem; margin-bottom: 2rem; }
+.insight strong { color: #7a4d0a; }
+.insight p { font-size: 14px; color: #5a3a0a; line-height: 1.7; }
+
+/* PILLARS */
+.pillars { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.pillar { background: #fff; border: 1px solid #e8e6e0; border-radius: 12px; padding: 1.25rem; }
+.pillar-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.pillar-icon-wrap { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+.pillar-name { font-size: 15px; font-weight: 600; color: #1a1a1a; }
+.pillar-pct { font-size: 12px; color: #888; }
+.pillar-desc { font-size: 13px; color: #555; line-height: 1.6; margin-bottom: 12px; }
+.bar-wrap { background: #f0ede8; border-radius: 4px; height: 4px; }
+.bar-fill { height: 100%; border-radius: 4px; }
+
+/* CALENDAR */
+.cal { background: #fff; border: 1px solid #e8e6e0; border-radius: 12px; overflow: hidden; }
+.cal-week-head { padding: 8px 1.25rem; background: #f8f6f2; font-size: 12px; font-weight: 600; color: #888; border-bottom: 1px solid #e8e6e0; }
+.cal-row { display: grid; grid-template-columns: 88px 88px 80px 1fr 72px; gap: 0; align-items: center; padding: 10px 1.25rem; border-bottom: 1px solid #f0ede8; font-size: 13px; }
+.cal-row:last-child { border-bottom: none; }
+.cal-date { color: #888; font-size: 12px; }
+.plat-badge { display: inline-block; font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 10px; }
+.plat-ig { background: #ede8fb; color: #5340b0; }
+.plat-tg { background: #e2f0fb; color: #1565c0; }
+.cal-format { font-size: 12px; color: #999; }
+.cal-topic { font-size: 13px; color: #1a1a1a; }
+.pillar-tag { font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 10px; }
+.tag-mind { background: #eeedfe; color: #3c3489; }
+.tag-craft { background: #feeeee; color: #991a1a; }
+.tag-life { background: #eaf3de; color: #275010; }
+.tag-proof { background: #faeeda; color: #633806; }
+
+/* COMPETITORS */
+.comp-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.comp-card { background: #fff; border: 1px solid #e8e6e0; border-radius: 12px; padding: 1.25rem; }
+.comp-handle { font-size: 14px; font-weight: 600; color: #1a1a1a; margin-bottom: 2px; }
+.comp-meta { font-size: 12px; color: #888; margin-bottom: 10px; }
+.comp-followers { font-size: 24px; font-weight: 700; color: #1a1a1a; margin-bottom: 2px; }
+.comp-fl { font-size: 11px; color: #aaa; margin-bottom: 12px; }
+.comp-row { font-size: 13px; margin-bottom: 4px; display: flex; gap: 6px; align-items: flex-start; }
+.comp-plus { color: #1d9e75; }
+.comp-minus { color: #e24b4a; }
+
+/* GOALS */
+.goals-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.goal-card { background: #fff; border: 1px solid #e8e6e0; border-radius: 12px; padding: 1.5rem 1.25rem; text-align: center; }
+.goal-card.highlight { border-color: #BA7517; box-shadow: 0 0 0 3px rgba(186,117,23,0.08); }
+.goal-period { font-size: 12px; color: #888; margin-bottom: 8px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; }
+.goal-num { font-size: 28px; font-weight: 700; color: #1a1a1a; margin-bottom: 4px; }
+.goal-ig { font-size: 13px; color: #5340b0; margin-bottom: 2px; }
+.goal-tg { font-size: 13px; color: #1565c0; }
+.goal-kpi { font-size: 12px; color: #aaa; margin-top: 6px; }
+
+/* POSTS */
+.posts-tabs { display: flex; gap: 6px; margin-bottom: 1rem; }
+.tab-btn { padding: 7px 16px; border-radius: 20px; border: 1px solid #ddd; font-size: 13px; font-weight: 500; cursor: pointer; background: #fff; color: #555; transition: all 0.15s; }
+.tab-btn:hover { background: #f5f4f0; }
+.tab-btn.active { background: #1a1410; color: #FAC775; border-color: #1a1410; }
+.posts-list { display: flex; flex-direction: column; gap: 10px; }
+.post-card { background: #fff; border: 1px solid #e8e6e0; border-radius: 12px; overflow: hidden; }
+.post-head { display: flex; align-items: center; justify-content: space-between; padding: 1rem 1.25rem 0.75rem; border-bottom: 1px solid #f0ede8; }
+.post-title { font-size: 14px; font-weight: 600; color: #1a1a1a; }
+.post-date { font-size: 12px; color: #aaa; }
+.post-body { padding: 1rem 1.25rem; }
+.post-lang-tabs { display: flex; gap: 4px; margin-bottom: 8px; }
+.lang-btn { font-size: 11px; padding: 2px 8px; border-radius: 8px; border: 1px solid #ddd; background: #fff; cursor: pointer; color: #555; }
+.lang-btn.active { background: #1a1410; color: #FAC775; border-color: #1a1410; }
+.post-preview { font-size: 13px; color: #444; line-height: 1.7; background: #f8f6f2; border-radius: 8px; padding: 0.875rem 1rem; font-family: 'Courier New', monospace; white-space: pre-wrap; max-height: 160px; overflow-y: auto; }
+
+/* TACTICS */
+.tactics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.tactic { background: #fff; border: 1px solid #e8e6e0; border-radius: 12px; padding: 1rem 1.25rem; display: flex; gap: 12px; align-items: flex-start; }
+.tactic-num { width: 28px; height: 28px; border-radius: 8px; background: #1a1410; color: #FAC775; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.tactic-text { font-size: 13px; color: #444; line-height: 1.6; }
+.tactic-text strong { color: #1a1a1a; display: block; font-size: 14px; margin-bottom: 2px; }
+
+/* TODO */
+.todo-list { display: flex; flex-direction: column; gap: 8px; }
+.todo-item { display: flex; align-items: center; gap: 12px; background: #fff; border: 1px solid #e8e6e0; border-radius: 10px; padding: 0.875rem 1rem; font-size: 14px; color: #1a1a1a; }
+.todo-icon { font-size: 18px; flex-shrink: 0; }
+
+/* SCHEDULE TABLE */
+.sched { background: #fff; border: 1px solid #e8e6e0; border-radius: 12px; overflow: hidden; width: 100%; }
+.sched th { background: #f8f6f2; font-size: 12px; font-weight: 600; color: #888; padding: 8px 12px; text-align: left; border-bottom: 1px solid #e8e6e0; }
+.sched td { font-size: 13px; padding: 10px 12px; border-bottom: 1px solid #f0ede8; color: #444; vertical-align: top; }
+.sched tr:last-child td { border-bottom: none; }
+.sched .day { font-weight: 600; color: #1a1a1a; }
+
+/* PROFILE ROW */
+.profile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 2rem; }
+.profile-card { background: #fff; border: 1px solid #e8e6e0; border-radius: 12px; padding: 1.25rem; }
+.profile-card h3 { font-size: 14px; font-weight: 600; color: #888; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.05em; font-size: 11px; }
+.profile-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid #f0ede8; font-size: 13px; }
+.profile-row:last-child { border-bottom: none; }
+.profile-label { color: #888; }
+.profile-val { color: #1a1a1a; font-weight: 500; }
+.profile-val a { color: #5340b0; text-decoration: none; }
+
+/* HASHTAGS */
+.hashtag-section { background: #fff; border: 1px solid #e8e6e0; border-radius: 12px; padding: 1.25rem; }
+.hashtag-group { margin-bottom: 14px; }
+.hashtag-group:last-child { margin-bottom: 0; }
+.hashtag-group-label { font-size: 12px; font-weight: 600; color: #888; margin-bottom: 8px; }
+.hashtags { display: flex; flex-wrap: wrap; gap: 6px; }
+.hashtag { font-size: 12px; padding: 4px 10px; border-radius: 20px; background: #f0ede8; color: #555; }
+.hashtag.wide { background: #ede8fb; color: #3c3489; }
+.hashtag.mid { background: #e2f0fb; color: #1565c0; }
+.hashtag.personal { background: #faeeda; color: #633806; }
+
+/* FOOTER */
+.footer { text-align: center; padding: 2rem 0 0; color: #bbb; font-size: 13px; border-top: 1px solid #e8e6e0; }
+.footer span { color: #BA7517; font-weight: 600; }
+
+@media (max-width: 600px) {
+  .pillars, .comp-grid, .goals-grid, .tactics, .profile-grid { grid-template-columns: 1fr; }
+  .hero-stats { grid-template-columns: 1fr 1fr; }
+  .cal-row { grid-template-columns: 72px 72px 1fr; }
+  .cal-row .cal-format, .cal-row .pillar-tag { display: none; }
+  .topnav-links { display: none; }
+  .hero h1 { font-size: 26px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="topnav-brand">✂️ Davron Zaripov</div>
+  <div class="topnav-links">
+    <a onclick="go('profil')">Profil</a>
+    <a onclick="go('strategiya')">Strategiya</a>
+    <a onclick="go('kalendar')">Kalendar</a>
+    <a onclick="go('raqobat')">Raqobat</a>
+    <a onclick="go('postlar')">Postlar</a>
+    <a onclick="go('maqsad')">Maqsad</a>
+  </div>
+</nav>
+
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-badge">🪒 Shaxsiy Brend — Toshkent 2026</div>
+    <h1>Davron Zaripov</h1>
+    <p class="tagline">"Men shunchaki soch olmyman — men ishonch yarataman."</p>
+    <div class="hero-stats">
+      <div class="hstat">
+        <div class="hstat-n">1,270</div>
+        <div class="hstat-l">Instagram followers</div>
+        <div class="hstat-sub">May 2026 holati</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-n">36+</div>
+        <div class="hstat-l">Iyun postlari</div>
+        <div class="hstat-sub">Instagram + Telegram</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-n">25K</div>
+        <div class="hstat-l">12 oylik maqsad</div>
+        <div class="hstat-sub">Instagram followers</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="insight">
+    <p><strong>Bozordagi bo'sh joy:</strong> Toshkentda kuchli shaxsiy brendi bo'lgan individual barber yo'q. Barcha yirik akkauntlar — shop brendlari (Топор, TM Prime). 18–35 yoshli erkaklar uchun <em>"aqlli barber friend"</em> pozitsiyasi tamoman bo'sh.</p>
+  </div>
+
+  <!-- PROFIL -->
+  <div class="section" id="profil">
+    <div class="sec-label">Profil ma'lumoti</div>
+    <div class="profile-grid">
+      <div class="profile-card">
+        <h3>Asosiy ma'lumot</h3>
+        <div class="profile-row"><span class="profile-label">To'liq ism</span><span class="profile-val">Davron Zaripov</span></div>
+        <div class="profile-row"><span class="profile-label">Joylashuv</span><span class="profile-val">Toshkent, O'zbekiston</span></div>
+        <div class="profile-row"><span class="profile-label">Mutaxassislik</span><span class="profile-val">Barber</span></div>
+        <div class="profile-row"><span class="profile-label">Tillar</span><span class="profile-val">O'zbek + Rus</span></div>
+        <div class="profile-row"><span class="profile-label">Instagram</span><span class="profile-val"><a href="https://instagram.com/davronzaripov1" target="_blank">@davronzaripov1</a></span></div>
+        <div class="profile-row"><span class="profile-label">Telegram</span><span class="profile-val"><a href="https://t.me/davronzaripovuz" target="_blank">@davronzaripovuz</a></span></div>
+      </div>
+      <div class="profile-card">
+        <h3>Joriy statistika</h3>
+        <div class="profile-row"><span class="profile-label">Instagram followers</span><span class="profile-val">1,270</span></div>
+        <div class="profile-row"><span class="profile-label">Instagram postlar</span><span class="profile-val">91</span></div>
+        <div class="profile-row"><span class="profile-label">Telegram</span><span class="profile-val">Shaxsiy guruh → Public</span></div>
+        <div class="profile-row"><span class="profile-label">Bio</span><span class="profile-val" style="font-size:12px;text-align:right">I don't just cut hair — I create style ✂️</span></div>
+        <div class="profile-row"><span class="profile-label">Brend maqomi</span><span class="profile-val" style="color:#e24b4a">Boshlanish bosqichi</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STRATEGIYA -->
+  <div class="section" id="strategiya">
+    <div class="sec-label">Kontent strategiyasi</div>
+    <div class="sec-title">4 ta kontent ustuni</div>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="pillar-head">
+          <div class="pillar-icon-wrap" style="background:#feeeee">🔪</div>
+          <div><div class="pillar-name">CRAFT — Hunarmandlik</div><div class="pillar-pct">40% kontent</div></div>
+        </div>
+        <div class="pillar-desc">Before/after transformatsiya Reels, jarayon videolari (close-up, detail, slow motion), soqol + soch texnikasi. <strong>Maqsad:</strong> "Bu barber ishlaydi" isboti.</div>
+        <div class="bar-wrap"><div class="bar-fill" style="width:40%;background:#e24b4a"></div></div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-head">
+          <div class="pillar-icon-wrap" style="background:#eeedfe">🧠</div>
+          <div><div class="pillar-name">MIND — Fikr</div><div class="pillar-pct">30% kontent</div></div>
+        </div>
+        <div class="pillar-desc">Motivatsion matnlar (Uzbek + Rus), 30–60 soniya "talking head" Reels, mijoz psixologiyasi. <strong>Maqsad:</strong> "Bu odam chuqur fikrlaydi" hissi.</div>
+        <div class="bar-wrap"><div class="bar-fill" style="width:30%;background:#534ab7"></div></div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-head">
+          <div class="pillar-icon-wrap" style="background:#eaf3de">🏋️</div>
+          <div><div class="pillar-name">LIFE — Hayot tarzi</div><div class="pillar-pct">20% kontent</div></div>
+        </div>
+        <div class="pillar-desc">Ertalabki zal, mashg'ulot, barbershopda sahna ortidagi lahzalar, kun boshlanishi rutini. <strong>Maqsad:</strong> Shaxsiyatni ochish.</div>
+        <div class="bar-wrap"><div class="bar-fill" style="width:20%;background:#1d9e75"></div></div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-head">
+          <div class="pillar-icon-wrap" style="background:#faeeda">⭐</div>
+          <div><div class="pillar-name">PROOF — Natija</div><div class="pillar-pct">10% kontent</div></div>
+        </div>
+        <div class="pillar-desc">Mijozlar reaksiyasi, before/after, izohlarni storylarga chiqarish. <strong>Maqsad:</strong> Ishonch yaratish.</div>
+        <div class="bar-wrap"><div class="bar-fill" style="width:10%;background:#ba7517"></div></div>
+      </div>
+    </div>
+
+    <br>
+    <div class="sec-label">Haftalik jadval</div>
+    <table class="sched">
+      <thead>
+        <tr><th>Kun</th><th>Vaqt</th><th>Format</th><th>Ustun</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="day">Dushanba</td><td>18:00</td><td>Motivatsion carousel yoki reel</td><td><span class="pillar-tag tag-mind">MIND</span></td></tr>
+        <tr><td class="day">Seshanba</td><td>17:00</td><td>Transformatsiya Reels</td><td><span class="pillar-tag tag-craft">CRAFT</span></td></tr>
+        <tr><td class="day">Chorshanba</td><td>Kun davomida</td><td>Stories (kundalik, opros)</td><td><span class="pillar-tag tag-life">LIFE</span></td></tr>
+        <tr><td class="day">Payshanba</td><td>19:00</td><td>"Barber falsafasi" carousel</td><td><span class="pillar-tag tag-mind">MIND</span></td></tr>
+        <tr><td class="day">Juma</td><td>17:00</td><td>Before/after reel (trending audio)</td><td><span class="pillar-tag tag-craft">CRAFT</span></td></tr>
+        <tr><td class="day">Shanba</td><td>12:00</td><td>Lifestyle / gym / BTS</td><td><span class="pillar-tag tag-life">LIFE</span></td></tr>
+      </tbody>
+    </table>
+
+    <br>
+    <div class="sec-label">O'sish taktikalari</div>
+    <div class="tactics">
+      <div class="tactic"><div class="tactic-num">1</div><div class="tactic-text"><strong>Reels birinchi</strong>Algoritmga 30–50% ko'proq organik reach beradi</div></div>
+      <div class="tactic"><div class="tactic-num">2</div><div class="tactic-text"><strong>Ikki tilli kontent</strong>Har postda Uzbek + Rus versiya — ikki marta katta auditoriya</div></div>
+      <div class="tactic"><div class="tactic-num">3</div><div class="tactic-text"><strong>Joylashuv tegi</strong>Har postda Toshkent / aniq manzil — local discovery</div></div>
+      <div class="tactic"><div class="tactic-num">4</div><div class="tactic-text"><strong>Hashtag 3 qavatli</strong>Keng + o'rta + shaxsiy — algoritmni to'g'ri yo'naltiradi</div></div>
+      <div class="tactic"><div class="tactic-num">5</div><div class="tactic-text"><strong>Raqobatchi auditoriyasi</strong>@toporbarberuz va @tmprime_uzb izohlarida faol bo'lish</div></div>
+      <div class="tactic"><div class="tactic-num">6</div><div class="tactic-text"><strong>Kolaboratsiya</strong>Toshkentdagi fitness/lifestyle bloggerlar bilan cross-promo</div></div>
+    </div>
+
+    <br>
+    <div class="sec-label">Hashtag strategiyasi</div>
+    <div class="hashtag-section">
+      <div class="hashtag-group">
+        <div class="hashtag-group-label">Keng (yuqori reach)</div>
+        <div class="hashtags">
+          <span class="hashtag wide">#barber</span>
+          <span class="hashtag wide">#barbershop</span>
+          <span class="hashtag wide">#мужскиестрижки</span>
+          <span class="hashtag wide">#барбер</span>
+          <span class="hashtag wide">#haircut</span>
+        </div>
+      </div>
+      <div class="hashtag-group">
+        <div class="hashtag-group-label">O'rta (target auditoriya)</div>
+        <div class="hashtags">
+          <span class="hashtag mid">#barbertashkent</span>
+          <span class="hashtag mid">#барберташкент</span>
+          <span class="hashtag mid">#uzbekbarber</span>
+          <span class="hashtag mid">#барберузбекистан</span>
+          <span class="hashtag mid">#tashkentbarber</span>
+        </div>
+      </div>
+      <div class="hashtag-group">
+        <div class="hashtag-group-label">Shaxsiy brend</div>
+        <div class="hashtags">
+          <span class="hashtag personal">#davronzaripov</span>
+          <span class="hashtag personal">#davronbarber</span>
+          <span class="hashtag personal">#давронзарипов</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KALENDAR -->
+  <div class="section" id="kalendar">
+    <div class="sec-label">Kontent rejasi</div>
+    <div class="sec-title">Iyun 2026 Kontent Kalendar</div>
+    <div class="cal">
+      <div class="cal-week-head">1-HAFTA: 27–31 May</div>
+      <div class="cal-row"><span class="cal-date">27-May, Ses</span><span><span class="plat-badge plat-ig">Instagram</span></span><span class="cal-format">Reels</span><span class="cal-topic">Soch transformatsiyasi</span><span class="pillar-tag tag-craft">CRAFT</span></div>
+      <div class="cal-row"><span class="cal-date">27-May, Ses</span><span><span class="plat-badge plat-tg">Telegram</span></span><span class="cal-format">Post</span><span class="cal-topic">Мастернинг қадри (Uz)</span><span class="pillar-tag tag-mind">MIND</span></div>
+      <div class="cal-row"><span class="cal-date">28-May, Chor</span><span><span class="plat-badge plat-ig">Instagram</span></span><span class="cal-format">Stories</span><span class="cal-topic">Ertalabki zal / kun rejasi</span><span class="pillar-tag tag-life">LIFE</span></div>
+      <div class="cal-row"><span class="cal-date">29-May, Pay</span><span><span class="plat-badge plat-ig">Instagram</span></span><span class="cal-format">Carousel</span><span class="cal-topic">Ustaning qadri nархдан boshlanmaydi</span><span class="pillar-tag tag-mind">MIND</span></div>
+      <div class="cal-row"><span class="cal-date">29-May, Pay</span><span><span class="plat-badge plat-tg">Telegram</span></span><span class="cal-format">Post</span><span class="cal-topic">Ценность мастера (Ru)</span><span class="pillar-tag tag-mind">MIND</span></div>
+      <div class="cal-row"><span class="cal-date">30-May, Jum</span><span><span class="plat-badge plat-ig">Instagram</span></span><span class="cal-format">Reels</span><span class="cal-topic">Before/after + trending audio</span><span class="pillar-tag tag-craft">CRAFT</span></div>
+      <div class="cal-row"><span class="cal-date">31-May, Sha</span><span><span class="plat-badge plat-ig">Instagram</span></span><span class="cal-format">Reel</span><span class="cal-topic">Gym sabah — motivation</span><span class="pillar-tag tag-life">LIFE</span></div>
+
+      <div class="cal-week-head">2-HAFTA: 1–7 Iyun</div>
+      <div class="cal-row"><span class="cal-date">2-Iyun, Dus</span><span><span class="plat-badge plat-ig">Instagram</span></span><span class="cal-format">Carousel</span><span class="cal-topic">Ko'p mijoz ≠ kuchli usta</span><span class="pillar-tag tag-mind">MIND</span></div>
+      <div class="cal-row"><span class="cal-date">2-Iyun, Dus</span><span><span class="plat-badge plat-tg">Telegram</span></span><span class="cal-format">Post</span><span class="cal-topic">Много клиентов (Ru)</span><span class="pillar-tag tag-mind">MIND</span></div>
+      <div class="cal-row"><span class="cal-date">3-Iyun, Ses</span><span><span class="plat-badge plat-ig">Instagram</span></span><span class="cal-format">Reels</span><span class="cal-topic">Soqol ishlash jarayoni</span><span class="pillar-tag tag-craft">CRAFT</span></div>
+      <div class="cal-row"><span class="cal-date">5-Iyun, Pay</span><span><span class="plat-badge plat-ig">Instagram</span></span><span class="cal-format">Carousel</span><span class="cal-topic">Ob-havo — eng oddiy suhbat boshlanishi</span><span class="pillar-tag tag-mind">MIND</span></div>
+      <div class="cal-row"><span class="cal-date">5-Iyun, Pay</span><span><span class="plat-badge plat-tg">Telegram</span></span><span class="cal-format">Post</span><span class="cal-topic">Погода как точка входа (Ru)</span><span class="pillar-tag tag-mind">MIND</span></div>
+      <div class="cal-row"><span class="cal-date">7-Iyun, Sha</span><span><span class="plat-badge plat-ig">Instagram</span></span><span class="cal-format">Post</span><span class="cal-topic">Hafta yakuni / refleksiya</span><span class="pillar-tag tag-life">LIFE</span></div>
+
+      <div class="cal-week-head">3-HAFTA: 8–14 Iyun</div>
+      <div class="cal-row"><span class="cal-date">9-Iyun, Dus</span><span><span class="plat-badge plat-ig">Instagram</span></span><span class="cal-format">Carousel</span><span class="cal-topic">His-tuyg'ular yuqadi (Uz)</span><span class="pillar-tag tag-mind">MIND</span></div>
+      <div class="cal-row"><span class="cal-date">9-Iyun, Dus</span><span><span class="plat-badge plat-tg">Telegram</span></span><span class="cal-format">Post</span><span class="cal-topic">Эмоции заразны (Ru)</span><span class="pillar-tag tag-mind">MIND</span></div>
+      <div class="cal-row"><span class="cal-date">10-Iyun, Ses</span><span><span class="plat-badge plat-ig">Instagram</span></span><span class="cal-format">Reels</span><span class="cal-topic">Soch kesish — close-up detail</span><span class="pillar-tag tag-craft">CRAFT</span></div>
+      <div class="cal-row"><span class="cal-date">12-Iyun, Pay</span><span><span class="plat-badge plat-ig">Instagram</span></span><span class="cal-format">Carousel</span><span class="cal-topic">Brendli butik vs autlet — his-tuyg'u qiymati</span><span class="pillar-tag tag-mind">MIND</span></div>
+      <div class="cal-row"><span class="cal-date">12-Iyun, Pay</span><span><span class="plat-badge plat-tg">Telegram</span></span><span class="cal-format">Post</span><span class="cal-topic">Цени эмоции (Ru)</span><span class="pillar-tag tag-mind">MIND</span></div>
+      <div class="cal-row"><span class="cal-date">14-Iyun, Sha</span><span><span class="plat-badge plat-ig">Instagram</span></span><span class="cal-format">Post</span><span class="cal-topic">Mijoz reaksiyasi / fikri</span><span class="pillar-tag tag-proof">PROOF</span></div>
+
+      <div class="cal-week-head">4-HAFTA: 15–21 Iyun</div>
+      <div class="cal-row"><span class="cal-date">16-Iyun, Dus</span><span><span class="plat-badge plat-ig">Instagram</span></span><span class="cal-format">Carousel</span><span class="cal-topic">G'iybat — reputatsiyani o'ldiradi</span><span class="pillar-tag tag-mind">MIND</span></div>
+      <div class="cal-row"><span class="cal-date">16-Iyun, Dus</span><span><span class="plat-badge plat-tg">Telegram</span></span><span class="cal-format">Post</span><span class="cal-topic">G'iybat haqida (Uz+Ru)</span><span class="pillar-tag tag-mind">MIND</span></div>
+      <div class="cal-row"><span class="cal-date">17-Iyun, Ses</span><span><span class="plat-badge plat-ig">Instagram</span></span><span class="cal-format">Reels</span><span class="cal-topic">Eng qiyin stajka — jarayon</span><span class="pillar-tag tag-craft">CRAFT</span></div>
+      <div class="cal-row"><span class="cal-date">19-Iyun, Pay</span><span><span class="plat-badge plat-ig">Instagram</span></span><span class="cal-format">Carousel</span><span class="cal-topic">Haqiqatdan qochish</span><span class="pillar-tag tag-mind">MIND</span></div>
+      <div class="cal-row"><span class="cal-date">19-Iyun, Pay</span><span><span class="plat-badge plat-tg">Telegram</span></span><span class="cal-format">Post</span><span class="cal-topic">Убегать от реальности (Ru)</span><span class="pillar-tag tag-mind">MIND</span></div>
+      <div class="cal-row"><span class="cal-date">21-Iyun, Sha</span><span><span class="plat-badge plat-ig">Instagram</span></span><span class="cal-format">Post</span><span class="cal-topic">Oy yakuni + natijalar</span><span class="pillar-tag tag-proof">PROOF</span></div>
+    </div>
+  </div>
+
+  <!-- RAQOBATCHILAR -->
+  <div class="section" id="raqobat">
+    <div class="sec-label">Bozor tahlili</div>
+    <div class="sec-title">Raqobatchilar tahlili</div>
+    <div class="comp-grid">
+      <div class="comp-card">
+        <div class="comp-handle">@toporbarberuz</div>
+        <div class="comp-meta">Shop brend · Toshkent</div>
+        <div class="comp-followers">11,700</div>
+        <div class="comp-fl">followers</div>
+        <div class="comp-row"><span class="comp-plus">＋</span> MC Doni bilan bog'liqlik, kuchli nom, estetik grid</div>
+        <div class="comp-row"><span class="comp-minus">－</span> Shaxsiy emas — sovuq, korporativ feel</div>
+        <div class="comp-row"><span class="comp-minus">－</span> Individual usta ko'rinmaydi</div>
+      </div>
+      <div class="comp-card">
+        <div class="comp-handle">@tmprime_uzb</div>
+        <div class="comp-meta">Shop brend · Toshkent</div>
+        <div class="comp-followers">11,400</div>
+        <div class="comp-fl">followers</div>
+        <div class="comp-row"><span class="comp-plus">＋</span> Professional interyer, clean look</div>
+        <div class="comp-row"><span class="comp-minus">－</span> Personal kontent yo'q</div>
+        <div class="comp-row"><span class="comp-minus">－</span> Hayot tarzi ko'rsatilmaydi</div>
+      </div>
+      <div class="comp-card">
+        <div class="comp-handle">@topgun.ru</div>
+        <div class="comp-meta">Tarmoq · Rossiya (250+ filial)</div>
+        <div class="comp-followers">115,000</div>
+        <div class="comp-fl">followers</div>
+        <div class="comp-row"><span class="comp-plus">＋</span> Kuchli brendlashtirish, kontent sifati</div>
+        <div class="comp-row"><span class="comp-minus">－</span> Individual barber emas — korporatsiya</div>
+        <div class="comp-row"><span class="comp-minus">－</span> Toshkentga relevantligi past</div>
+      </div>
+      <div class="comp-card">
+        <div class="comp-handle">@ota__barber</div>
+        <div class="comp-meta">Individual barber · Moskva</div>
+        <div class="comp-followers">2,548</div>
+        <div class="comp-fl">followers</div>
+        <div class="comp-row"><span class="comp-plus">＋</span> Shaxsiy brend mavjud</div>
+        <div class="comp-row"><span class="comp-minus">－</span> Kam kontent, kichik o'sish</div>
+        <div class="comp-row"><span class="comp-minus">－</span> Positioning noaniq</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POSTLAR -->
+  <div class="section" id="postlar">
+    <div class="sec-label">Tayyor kontent</div>
+    <div class="sec-title">Iyun uchun tayyor postlar</div>
+    <div class="posts-tabs">
+      <button class="tab-btn active" onclick="showTab('tg', this)">📲 Telegram (12 ta)</button>
+      <button class="tab-btn" onclick="showTab('ig', this)">📸 Instagram (7 ta)</button>
+    </div>
+
+    <div id="tab-tg" class="posts-list">
+      <div class="post-card">
+        <div class="post-head"><span class="post-title">POST 1 — Ustaning qadri</span><span class="post-date">27-May · Seshanba · 🧠 MIND</span></div>
+        <div class="post-body">
+          <div class="post-lang-tabs"><button class="lang-btn active" onclick="switchLang(this, 'uz1')">O'zbek</button></div>
+          <div class="post-preview" id="uz1">Мастернинг қадри нархдан бошланмайди.
+У ўзини ва ишини қандай ҳурмат қилишидан бошланади.
+
+Клиент: «Chegirma berasizmi?»
+
+Ba'zida bu pul haqida emas.
+Ko'pincha odam shunchaki tekshiradi:
+o'zingga ishonchingiz bormi?
+
+Yomon usta har qanday mijozni yo'qotishdan qo'rqadi.
+Yaxshi usta tushunadi: hamma odam bilan sifatli ishlash mumkin emas.
+
+Ishingizni hurmat qiling.
+Narxingizni hurmat qiling.
+O'zingizni hurmat qiling.</div>
+        </div>
+      </div>
+      <div class="post-card">
+        <div class="post-head"><span class="post-title">POST 2 — Ценность мастера</span><span class="post-date">29-May · Payshanba · 🧠 MIND</span></div>
+        <div class="post-body">
+          <div class="post-preview">Ценность мастера начинается не с цены.
+Она начинается с того, как он сам относится к своей работе и к себе.
+
+Плохой мастер боится потерять любого клиента.
+Хороший мастер понимает: невозможно работать качественно со всеми.
+
+Потому что вместе с низкой ценой приходят:
+— неуважение к твоему времени
+— отмены в последний момент
+— постоянные торги
+— недовольство даже после хорошей работы
+
+Уважай свою работу. Уважай свою цену. Уважай себя.</div>
+        </div>
+      </div>
+      <div class="post-card">
+        <div class="post-head"><span class="post-title">POST 3 — Ko'p mijoz (O'zbek)</span><span class="post-date">2-Iyun · Dushanba · 🧠 MIND</span></div>
+        <div class="post-body">
+          <div class="post-preview">Кўп мижоз — ҳар доим ҳам кучли уста дегани эмас.
+
+Dunbar soni degan tushuncha bor:
+inson cheksiz sonli aloqani saqlay olmaydi.
+Miyamizda limit bor.
+
+Mijozlar juda ko'p bo'lsa, siz esdan chiqara boshlaysiz:
+— o'tgan gal qanday kesganingizni
+— boshining shaklini
+— ismi nima ekanini
+
+Mijoz buni sezadi.
+Chunki u faqat soch uchun kelmaydi.
+U his uchun keladi: «Meni bu yerda eslab qolishadi.»
+
+Ba'zan kamroq mijoz, ko'proq sifat —
+uzoq muddatda bu ustaning nomini kuchlи қiladi.</div>
+        </div>
+      </div>
+      <div class="post-card">
+        <div class="post-head"><span class="post-title">POST 5 — Ob-havo suhbat</span><span class="post-date">5-Iyun · Payshanba · 🧠 MIND</span></div>
+        <div class="post-body">
+          <div class="post-preview">Ob-havo suhbat boshlanishi sifatida
+
+Bir qonuniyatni payqadim: mijozlar bilan ko'plab suhbatlar ob-havo haqida boshlanadi.
+
+Va bu ishlaydi. Chunki ob-havo — umumiy maydon. Neytral. Xavfsiz.
+
+Angliyada bu madaniy marosim.
+"Isitishsiz" suhbat boshlash odobsizlik hisoblanadi.
+
+Aslida bu shuni anglatadi:
+men seni vazifa sifatida emas, inson sifatida ko'ryapman.
+
+Ishonch birinchi ishbilarmonlik savolidan emas,
+balki birinchi insoniy gapdan quriladi.</div>
+        </div>
+      </div>
+      <div class="post-card">
+        <div class="post-head"><span class="post-title">POST 7 — His-tuyg'ular yuqadi</span><span class="post-date">9-Iyun · Dushanba · 🧠 MIND</span></div>
+        <div class="post-body">
+          <div class="post-preview">Эмоциялар инсонга ўйлагандан ҳам тез юқади.
+
+Оина нейронлар деган нарса бор —
+атрофимиздагини кўриб, ҳис қилиб,
+ўзимизда ҳам ўша ҳолатни яратади.
+
+Barbershopда ҳам худди шунday.
+Usta qanday kayfiyatda bo'lsa —
+mijoz ham o'sha energiyani his qiladi.
+
+Muhitingizni tanlang.
+Odamlaringizni tanlang.
+Kayfiyatingizni tanlang.
+
+Chunki bularning barchasi —
+siz yaratayotgan sifatga ta'sir qiladi.</div>
+        </div>
+      </div>
+      <div class="post-card">
+        <div class="post-head"><span class="post-title">POST 9 — His-tuyg'u qiymati</span><span class="post-date">12-Iyun · Payshanba · 🧠 MIND</span></div>
+        <div class="post-body">
+          <div class="post-preview">Odamlar narsaning narxini emas — his-tuyg'usini eslab qoladi.
+
+Italiyada autletlar bor — xuddi o'sha narsalar arzonroq.
+Lekin u yerda nimadir yo'q. Atmosfera o'sha emas.
+
+Sevimli narsangizni ushlaganda, qancha tejaganiingizni eslamaysiz.
+Siz his-tuyg'unu eslaysiz. O'sha lahzani.
+
+Barbershopda ham xuddi shunday.
+Siz mijozga faqat soch kesib bermaysiz.
+Siz unga his yaratib berasiz.
+
+His-tuyg'ularni qadrlang.
+Chunki ichingizda tartib bo'lsa —
+atrofingizda ham hamma narsa yaxshiroq bo'ladi.</div>
+        </div>
+      </div>
+      <div class="post-card">
+        <div class="post-head"><span class="post-title">POST 10 — G'iybat haqida</span><span class="post-date">16-Iyun · Dushanba · 🧠 MIND</span></div>
+        <div class="post-body">
+          <div class="post-preview">G'iybat — reputatsiyani o'ldiradi.
+
+Barber sifatida bitta qoidam bor:
+boshqa barberlar haqida gapirmayman.
+Hech qachon. Hatto mijoz o'zi so'rasa ham.
+
+Chunki boshqani pastlatib o'zingni ko'tara olmaysan.
+Kuchli odam raqibini muhokama qilmaydi — o'zi ishlaydi.
+
+Mijoz siz haqingizda emas —
+siz boshqalar haqida nima deganingizdan xulosa chiqaradi.
+
+Reputatsiya — bu yillar davomida quriladi.
+Bir g'iybat bilan yemriladi.</div>
+        </div>
+      </div>
+      <div class="post-card">
+        <div class="post-head"><span class="post-title">POST 11 — Haqiqatdan qochish</span><span class="post-date">19-Iyun · Payshanba · 🧠 MIND</span></div>
+        <div class="post-body">
+          <div class="post-preview">Qancha xohlasang ham haqiqatdan qochib yurishing mumkin emas.
+
+Virtual o'yinlar o'ynab,
+xayollaringda yashab —
+haqiqatdan qochib yurishing mumkin.
+
+Lekin u kutib turadi.
+
+Boshqaradigan odam haqiqatga yuzma-yuz turadi.
+Yutqazsa ham — dars oladi.
+
+Barbershopda ham shu.
+Yomon ish qilding — tan ol.
+Mijoz norozilikni bildirdi — eshit.
+Texnikang zaif — o'rgan.
+
+Qochmaslik — bu kuchlilik.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-ig" class="posts-list" style="display:none">
+      <div class="post-card">
+        <div class="post-head"><span class="post-title">POST 1 — "Ustaning qadri" (Carousel)</span><span class="post-date">29-May · Payshanba</span></div>
+        <div class="post-body">
+          <div class="post-preview">SLIDE 1 (Hook): Мастернинг қадри нархдан бошланмайди.
+
+SLIDE 2: U o'zini va ishini qanday hurmat qilishidan boshlanadi.
+Klient: «Chegirma berasizmi?»
+Ba'zida bu pul haqida emas.
+
+SLIDE 3: Ko'pincha odam tekshiradi: o'zingga ishonchingiz bormi?
+Yomon usta → Narxni tushiradi.
+Yaxshi usta → Chegarasini saqlaydi.
+
+SLIDE 4: Chunki past narx bilan keladi:
+— vaqtingni hurmat qilmaslik
+— oxirgi daqiqada bekor qilish
+— doim savdolashish
+
+SLIDE 5 (CTA): Ishingizni hurmat qiling.
+Narxingizni hurmat qiling.
+O'zingizni hurmat qiling.
+
+CAPTION: Мастернинг қадри нархдан эмас — ўзини ҳурмат қилишидан бошланади. ✂️
+Kanalda to'liq fikr 👉 @davronzaripovuz
+#barbertashkent #barber #davronzaripov</div>
+        </div>
+      </div>
+      <div class="post-card">
+        <div class="post-head"><span class="post-title">POST 2 — "Ko'p mijoz ≠ Kuchli usta" (Carousel)</span><span class="post-date">2-Iyun · Dushanba</span></div>
+        <div class="post-body">
+          <div class="post-preview">SLIDE 1 (Hook): Кўп мижоз — ҳар доим ҳам кучли уста дегани эмас.
+
+SLIDE 2: Barber kasbida ko'p gapiriladigan bir narsa bor.
+Dunbar soni: inson cheksiz sonli aloqani saqlay olmaydi. Miyada limit bor.
+
+SLIDE 3: Barbershopda bu juda aniq.
+Ko'p mijoz bo'lsa, esdan chiqarasiz:
+— ismi nima ekanini
+— boshining shaklini
+— nima haqida suhbatlashganingizni
+
+SLIDE 4: Mijoz buni sezadi.
+Chunki u faqat soch uchun kelmaydi.
+U his uchun keladi: «Meni bu yerda tushunishadi.»
+
+SLIDE 5 (CTA): Kuchli usta — har bir odamga sifat va e'tiborni saqlagan odam.
+
+CAPTION: Кўп мижоз — ҳар доим ҳам яхши дегани эмас. ✂️
+#barbertashkent #barber #давронзарипов</div>
+        </div>
+      </div>
+      <div class="post-card">
+        <div class="post-head"><span class="post-title">POST 3 — "Ob-havo suhbati" (Carousel)</span><span class="post-date">5-Iyun · Payshanba</span></div>
+        <div class="post-body">
+          <div class="post-preview">SLIDE 1 (Hook): Ob-havo — eng oddiy va eng kuchli suhbat boshlanishi.
+
+SLIDE 2: Qonuniyat: ko'p suhbatlar ob-havo bilan boshlanadi.
+"Bugun qanday issiq" yoki "yana yomg'ir" —
+bu ishlaydi. Ob-havo neytral va xavfsiz.
+
+SLIDE 3: Bulutlar haqida bir-ikki gap → odam ochiladi.
+Mana shu paytda ish haqida gaplashish mumkin.
+
+SLIDE 4: Angliyada madaniy marosim.
+"Isitmasdan" gaplashish odobsizlik.
+Bu: men seni inson sifatida ko'ryapman.
+
+SLIDE 5 (CTA): Ishonch birinchi insoniy gapdan quriladi.
+Ob-havo — bu gapni aytishning eng oddiy usuli.
+
+CAPTION: Mijozingiz bilan suhbatni qanday boshlaysiz? ☁️
+#barbertashkent #barber #davronzaripov</div>
+        </div>
+      </div>
+      <div class="post-card">
+        <div class="post-head"><span class="post-title">POST 4 — "His-tuyg'ular yuqadi" (Carousel)</span><span class="post-date">9-Iyun · Dushanba</span></div>
+        <div class="post-body">
+          <div class="post-preview">SLIDE 1 (Hook): Эмоциялар инсонга ўйлагандан ҳам тез юқади.
+
+SLIDE 2: Yoningizda doim asabiy, negatif inson bo'lsa —
+birozdан keyin sizda ham kayfiyat tushib ketadi.
+Bu oddiy "o'ylab qo'yish" emas — miyaning ishlash tarzi.
+
+SLIDE 3: Oyna neyronlar — atrofimizdagini his qilib,
+o'zimizda ham o'sha holatni yaratadi.
+
+SLIDE 4: Barbershopda ham xuddi shunday.
+Siz tinch, ijobiy bo'lsangiz — mijoz ham shundaylik bilan chiqadi.
+Bu — eng yaxshi reklama.
+
+SLIDE 5 (CTA): Muhitingizni tanlang. Odamlaringizni tanlang.
+
+CAPTION: Эмоциялар юқади. Siz qanday energiya tarqatyapsiz? ✨
+#barbertashkent #mindset #davronzaripov</div>
+        </div>
+      </div>
+      <div class="post-card">
+        <div class="post-head"><span class="post-title">POST 5 — "His-tuyg'u qiymati" (Carousel)</span><span class="post-date">12-Iyun · Payshanba</span></div>
+        <div class="post-body">
+          <div class="post-preview">SLIDE 1 (Hook): Odamlar narsaning narxini emas — his-tuyg'usini eslab qoladi.
+
+SLIDE 2: Italiyada autletlar bor — arzonroq, lekin atmosfera o'sha emas.
+Sevimli narsangizni ushlaganda, qancha tejaganiingizni eslamaysiz.
+
+SLIDE 3: His-tuyg'ular narxdan ko'ra uzoqroq qoladi.
+Xuddi shunday restoranda: mukammal taom, lekin atmosfera bo'lmasa — taassurot yo'q.
+
+SLIDE 4: Barbershopda ham xuddi shunday.
+Siz unga yaratib berasiz: ishonch, rahatlash, e'tibor, "meni bu yerda bilishadi" hissi.
+
+SLIDE 5 (CTA): Ichingizda tartib bo'lsa — atrofingizda ham hamma narsa yaxshi bo'ladi.
+
+CAPTION: Mijozlar narxni emas — his-tuyg'unu eslab qoladi. ✂️
+#barbertashkent #barber #davronzaripov</div>
+        </div>
+      </div>
+      <div class="post-card">
+        <div class="post-head"><span class="post-title">POST 6 — "G'iybat" (Carousel)</span><span class="post-date">16-Iyun · Dushanba</span></div>
+        <div class="post-body">
+          <div class="post-preview">SLIDE 1 (Hook): G'iybat — reputatsiyani o'ldiradi.
+
+SLIDE 2: Barber sifatida bitta qoidam: boshqa barberlar haqida gapirmayman. Hech qachon.
+
+SLIDE 3: Boshqani pastlatib o'zingni ko'tara olmaysan.
+Kuchli odam raqibini muhokama qilmaydi — o'zi ishlaydi.
+
+SLIDE 4: Mijoz xulosa chiqaradi — siz boshqalar haqida nima deganingizdan.
+"U men haqimda ham shunday gapirar" — va u qaytmaydi.
+
+SLIDE 5 (CTA): Reputatsiya yillar davomida quriladi. Bir g'iybat bilan yemriladi.
+
+CAPTION: G'iybat qilmaslik — bu faqat axloq emas. Bu strategiya. 🪒
+#barbertashkent #профессионализм #davronzaripov</div>
+        </div>
+      </div>
+      <div class="post-card">
+        <div class="post-head"><span class="post-title">POST 7 — "Haqiqatdan qochish" (Carousel)</span><span class="post-date">19-Iyun · Payshanba</span></div>
+        <div class="post-body">
+          <div class="post-preview">SLIDE 1 (Hook): Qancha xohlasang ham haqiqatdan qochib yurishing mumkin emas.
+
+SLIDE 2: Virtual o'yinlar, xayollar — haqiqatdan qochib yurishing mumkin. Lekin u kutib turadi.
+
+SLIDE 3: Boshqaradigan odam haqiqatga yuzma-yuz turadi. Yutqazsa ham — dars oladi.
+
+SLIDE 4: Barbershopda ham shu.
+Yomon ish qilding — tan ol.
+Mijoz norozilikni bildirdi — eshit.
+
+SLIDE 5 (CTA): Haqiqatingizga yuzlaning. U sizni yo'q qilmaydi — kuchliroq qiladi.
+
+CAPTION: Haqiqatdan qochish oson. Lekin u kutib turadi. 💡
+#mindset #barbertashkent #davronzaripov #личныйбренд</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAQSADLAR -->
+  <div class="section" id="maqsad">
+    <div class="sec-label">O'sish rejasi</div>
+    <div class="sec-title">Maqsadlar — Instagram + Telegram</div>
+    <div class="goals-grid">
+      <div class="goal-card">
+        <div class="goal-period">3 oy</div>
+        <div class="goal-num">3,000+</div>
+        <div class="goal-ig">Instagram followers</div>
+        <div class="goal-tg">500+ Telegram obunachi</div>
+        <div class="goal-kpi">Reels reach: 5K+</div>
+      </div>
+      <div class="goal-card highlight">
+        <div class="goal-period">6 oy</div>
+        <div class="goal-num">7–10K</div>
+        <div class="goal-ig">Instagram followers</div>
+        <div class="goal-tg">1,500+ Telegram obunachi</div>
+        <div class="goal-kpi">DM so'rovlari o'sish</div>
+      </div>
+      <div class="goal-card">
+        <div class="goal-period">12 oy</div>
+        <div class="goal-num">20–25K</div>
+        <div class="goal-ig">Instagram followers</div>
+        <div class="goal-tg">5,000+ Telegram obunachi</div>
+        <div class="goal-kpi">Navbat ro'yxati to'liq</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HARAKATLAR -->
+  <div class="section" id="todo">
+    <div class="sec-label">Birinchi qadam</div>
+    <div class="sec-title">Darhol qilinishi kerak</div>
+    <div class="todo-list">
+      <div class="todo-item"><span class="todo-icon">📲</span> Telegram kanalini public qilish — @davronzaripovuz</div>
+      <div class="todo-item"><span class="todo-icon">✍️</span> Instagram bio'ni ikki tilli qilish (Uzbek + Rus)</div>
+      <div class="todo-item"><span class="todo-icon">💡</span> "Fikrlar" Highlight yaratish — Mind Davron materiallaridan</div>
+      <div class="todo-item"><span class="todo-icon">🎬</span> Birinchi "talking head" Reels yozish — 30 soniya barber falsafasi</div>
+      <div class="todo-item"><span class="todo-icon">📅</span> Dushanba postini tayyorlash va kanalda chiqarish</div>
+      <div class="todo-item"><span class="todo-icon">🔗</span> Har Instagram postiga: "Kanalda batafsil → @davronzaripovuz"</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>Toshkent · <span>@davronzaripov1</span> · <span>@davronzaripovuz</span></p>
+    <p style="margin-top:4px;color:#ddd;font-size:12px">Strategiya: May–Iyun 2026</p>
+  </div>
+
+</div>
+
+<script>
+function go(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function showTab(tab, btn) {
+  document.getElementById('tab-tg').style.display = tab === 'tg' ? 'flex' : 'none';
+  document.getElementById('tab-ig').style.display = tab === 'ig' ? 'flex' : 'none';
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function switchLang(btn, id) {
+  btn.parentElement.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
