@@ -150,13 +150,99 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
 .footer { text-align: center; padding: 2rem 0 0; color: #bbb; font-size: 13px; border-top: 1px solid #e8e6e0; }
 .footer span { color: #BA7517; font-weight: 600; }
 
+/* ── TABLET ── */
+@media (max-width: 768px) {
+  .page { padding: 1.25rem 1rem 3rem; }
+  .hero { padding: 1.75rem 1.5rem 1.5rem; }
+  .hero h1 { font-size: 28px; }
+  .hero .tagline { font-size: 14px; margin-bottom: 1.25rem; }
+  .hero::after { font-size: 60px; opacity: 0.05; }
+  .sec-title { font-size: 19px; }
+  .goals-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ── MOBILE ── */
 @media (max-width: 600px) {
-  .pillars, .comp-grid, .goals-grid, .tactics, .profile-grid { grid-template-columns: 1fr; }
-  .hero-stats { grid-template-columns: 1fr 1fr; }
-  .cal-row { grid-template-columns: 72px 72px 1fr; }
-  .cal-row .cal-format, .cal-row .pillar-tag { display: none; }
+  /* Layout */
+  .page { padding: 1rem 0.875rem 3rem; }
+
+  /* Nav */
+  .topnav { padding: 0 1rem; height: 52px; }
   .topnav-links { display: none; }
+  .topnav-brand { font-size: 14px; }
+
+  /* Hero */
+  .hero { padding: 1.5rem 1.25rem 1.25rem; border-radius: 14px; margin-bottom: 1.25rem; }
+  .hero::after { display: none; }
   .hero h1 { font-size: 26px; }
+  .hero .tagline { font-size: 13px; margin-bottom: 1rem; }
+  .hero-badge { font-size: 11px; padding: 3px 10px; margin-bottom: 0.75rem; }
+  .hero-stats { grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .hstat { padding: 0.75rem 0.5rem; }
+  .hstat-n { font-size: 20px; }
+  .hstat-l { font-size: 10px; }
+  .hstat-sub { display: none; }
+
+  /* Insight */
+  .insight { padding: 0.875rem 1rem; }
+  .insight p { font-size: 13px; }
+
+  /* Sections */
+  .sec-title { font-size: 18px; margin-bottom: 1rem; }
+  .section { margin-bottom: 2rem; }
+
+  /* Grids → single column */
+  .pillars, .comp-grid, .tactics, .profile-grid { grid-template-columns: 1fr; }
+  .goals-grid { grid-template-columns: 1fr; gap: 8px; }
+  .goal-card { padding: 1rem; }
+  .goal-num { font-size: 24px; }
+
+  /* Pillar cards */
+  .pillar { padding: 1rem; }
+  .pillar-name { font-size: 14px; }
+
+  /* Calendar */
+  .cal-week-head { padding: 7px 1rem; font-size: 11px; }
+  .cal-row { grid-template-columns: 80px 56px 1fr; gap: 0; padding: 9px 1rem; }
+  .cal-row .cal-format { display: none; }
+  .cal-row .pillar-tag { display: none; }
+  .cal-date { font-size: 11px; }
+  .cal-topic { font-size: 12px; }
+  .plat-badge { font-size: 10px; padding: 2px 6px; }
+
+  /* Schedule table */
+  .sched { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .sched th, .sched td { padding: 8px 10px; font-size: 12px; white-space: nowrap; }
+
+  /* Competitors */
+  .comp-card { padding: 1rem; }
+  .comp-followers { font-size: 20px; }
+  .comp-row { font-size: 12px; }
+
+  /* Posts */
+  .posts-tabs { flex-wrap: wrap; gap: 6px; }
+  .tab-btn { font-size: 12px; padding: 6px 12px; }
+  .post-head { padding: 0.875rem 1rem 0.75rem; flex-direction: column; align-items: flex-start; gap: 2px; }
+  .post-title { font-size: 13px; }
+  .post-date { font-size: 11px; }
+  .post-body { padding: 0.875rem 1rem; }
+  .post-preview { font-size: 12px; padding: 0.75rem; max-height: 140px; }
+
+  /* Tactics */
+  .tactic { padding: 0.875rem 1rem; }
+  .tactic-text { font-size: 12px; }
+  .tactic-text strong { font-size: 13px; }
+
+  /* Hashtags */
+  .hashtag-section { padding: 1rem; }
+  .hashtag { font-size: 11px; padding: 3px 8px; }
+
+  /* Profile */
+  .profile-card { padding: 1rem; }
+  .profile-row { font-size: 12px; padding: 5px 0; }
+
+  /* Todo */
+  .todo-item { font-size: 13px; padding: 0.75rem 0.875rem; }
 }
 </style>
 </head>
